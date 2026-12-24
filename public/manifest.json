@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Pic2Figure 3D Viewer & Converter — GLB, STL, OBJ, FBX",
+  "name": "Pic2Figure 3D Viewer & Converter",
   "short_name": "Pic2Figure 3D",
-  "version": "1.0.0",
-  "description": "Inspect and convert GLB, GLTF, STL, OBJ, FBX, 3MF, PLY, DAE, and USDZ 3D models 100% locally offline — zero uploads, free forever.",
+  "version": "1.0.1",
+  "description": "Inspect and convert 3D models offline inside your browser with live mesh stats and zero file uploads.",
   "homepage_url": "https://pic2figure.com/viewer",
   "permissions": ["contextMenus"],
   "action": {
