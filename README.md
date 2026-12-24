@@ -1,0 +1,38 @@
+# Pic2Figure 3D Viewer & Converter (Chrome / Edge Extension)
+
+A free, open-source, **100% offline local 3D model viewer and 9-format mesh converter** browser extension (Manifest V3) powered by Three.js — built by [Pic2Figure](https://pic2figure.com/).
+
+![Pic2Figure 3D Viewer & Converter Preview](./store-assets/screenshot-1280x800.png)
+
+- **Online Web Version (no install needed):** [pic2figure.com/viewer](https://pic2figure.com/viewer) · [pic2figure.com/convert](https://pic2figure.com/convert)
+- **Private AI Image-to-3D Generator (Seed3D 2.0 & Meshy v7.1):** [pic2figure.com](https://pic2figure.com/)
+- **12-Model Image-to-3D Benchmark:** [pic2figure.com/blog/image-to-3d-model-benchmark](https://pic2figure.com/blog/image-to-3d-model-benchmark)
+
+## Features
+
+- **100% Browser-Local Privacy:** Your 3D files never leave your computer. External URLs referenced inside untrusted `.gltf`/`.obj`/`.fbx`/`.dae` files are blocked automatically.
+- **9 Import Formats:** `GLB`, `GLTF` (with companion `.bin` & textures), `STL` (binary & ASCII), `OBJ` (+ `.mtl` & textures), `FBX`, `3MF`, `PLY` (with vertex colors), `DAE` (COLLADA), and Apple `USDZ`.
+- **6 Export Formats:** Binary `STL` (3D printing ready), `GLB`, `GLTF`, `OBJ`, Binary `PLY`, and Apple `USDZ`.
+- **Real-Time 3D Inspector:** 360° orbit camera, wireframe mode, studio `RoomEnvironment` PBR lighting, ground grid, bounding-box overlay, triangle/vertex/mesh/material counts, `W × H × D` dimensions, exposure slider, and one-click PNG snapshots.
+- **Minimal Permissions:** Only requests `contextMenus` (no host permissions, no browsing history access, no tracking).
+
+## Local Development & Unpacked Install
+
+```bash
+npm install
+npm run build
+```
+
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the `dist/` folder.
+
+To generate a Chrome Web Store / Edge Add-ons upload archive:
+
+```bash
+npm run zip
+```
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

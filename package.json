@@ -1,0 +1,26 @@
+{
+  "name": "pic2figure-3d-extension",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Free 100% local 3D model viewer & 9-format converter Chrome/Edge extension (GLB, GLTF, STL, OBJ, FBX, 3MF, PLY, DAE, USDZ) by Pic2Figure.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "zip": "npm run build && rm -f pic2figure-3d-extension-v1.0.0.zip && (cd dist && zip -r ../pic2figure-3d-extension-v1.0.0.zip .)"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.183.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
