@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Turn 2D D&amp;D Character Art &amp; Turnaround Sheets into 28mm–75mm 3D Miniature STLs</title>
+    <meta
+      name="description"
+      content="Step-by-step tabletop 3D printing workflow: turn custom D&amp;D character portraits, homebrew monsters, and 2–4 view turnaround sheets into slicer-ready binary STL miniatures."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://guanjianlujing20.github.io/pic2figure-3d-extension/dnd-character-turnaround-to-3d-miniature-stl.html" />
+    <style>
+      body { margin: 0; background: #0b0d11; color: #f4f1ea; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; }
+      main { max-width: 820px; margin: 0 auto; padding: 48px 22px 84px; }
+      h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; }
+      h2 { font-size: 22px; margin-top: 34px; }
+      p, li { color: #a5aebe; font-size: 15.5px; }
+      a { color: #b6ff53; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .cta { margin: 32px 0; padding: 22px; border-radius: 14px; border: 1px solid #354c22; background: #141c13; }
+      .btn { display: inline-block; margin-top: 10px; margin-right: 10px; padding: 10px 16px; border-radius: 9px; background: #b6ff53; color: #0b0d11; font-weight: 700; text-decoration: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Back to Pic2Figure 3D Engineering Hub</a></p>
+      <h1>How to Turn 2D D&amp;D Character Art &amp; Turnaround Sheets into Print-Ready 3D Miniature STLs</h1>
+      <p>
+        Tabletop part-builder websites charge $8 to $15 per single STL download and restrict you to stock armor and humanoid templates. When you have custom 2D character art — a commissioned campaign portrait, a unique homebrew boss monster, or a front/side/back character sheet — you can convert that exact artwork into a 360° binary <code>.stl</code> miniature on <a href="https://pic2figure.com/dnd-character-to-stl">Pic2Figure D&amp;D Character to STL</a> for under $1 per miniature (starting with 2 free miniatures on sign-up).
+      </p>
+
+      <h2>1. Single Portrait (~500K Triangles) vs. 2–4 View Turnaround Sheet</h2>
+      <ul>
+        <li><strong>Single-Portrait Mode (2 credits):</strong> Best when you have one full-body standing character or monster illustration on an uncluttered background. Produces ~500,000 triangles of sculpted detail so armor trim, horns, and cloak folds stay crisp on 4K–12K MSLA resin printers.</li>
+        <li><strong>Multi-View Turnaround Mode (6 credits):</strong> Best when you have a character reference sheet (<a href="https://pic2figure.com/character-sheet-to-3d-model">Character Sheet to 3D Model</a>). Crop Front, Side, and Back into separate image files first — upload Front as the main image and attach Side/Back under <em>Additional views</em> so shields, backpacks, and tail silhouettes match your exact drawing.</li>
+      </ul>
+
+      <h2>2. Slicer Prep for 32mm Heroic &amp; 75mm Display Prints</h2>
+      <ol>
+        <li>Export <strong>STL (3D Print)</strong> directly from the completed 3D preview (or inspect triangle count offline in the <a href="https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj">Pic2Figure Chrome Extension</a>).</li>
+        <li>In Lychee Slicer, Chitubox, Bambu Studio, or PrusaSlicer, scale Z-height to <strong>34–38 mm</strong> for standard 32mm heroic PCs (or <strong>55–75 mm</strong> for Large bosses and 0.2mm FDM prints).</li>
+        <li>Add a 25.4 mm (1-inch) × 3 mm cylinder primitive overlapping the bottom 0.4 mm of the boots, run 1-click mesh repair, tilt backward 35°, and slice.</li>
+      </ol>
+
+      <div class="cta">
+        <strong>Generate 2 Custom D&amp;D Miniature STLs Free (100% Private Archive)</strong>
+        <p style="margin:8px 0 6px">
+          Commissioned character art never appears on a public feed. Starter ($19/mo) builds up to 20 unique monsters, NPCs, and PCs ($0.95/STL).
+        </p>
+        <a class="btn" href="https://pic2figure.com/dnd-character-to-stl?utm_source=github_pages&utm_medium=article_dnd">Create D&amp;D Miniature STL Free →</a>
+        <a href="https://pic2figure.com/miniature-stl-generator">28mm/32mm Miniature STL Generator</a>
+      </div>
+    </main>
+  </body>
+</html>

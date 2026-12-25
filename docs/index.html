@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pic2Figure 3D Engineering &amp; 3D Printing Guides — Offline 3D Viewer, Image-to-STL &amp; USDZ</title>
+    <meta
+      name="description"
+      content="Open-source Three.js 9-format 3D mesh inspector &amp; converter (Chrome Extension) plus practical guides on turning 1–4 reference images, D&amp;D art, VTuber sheets, and product photos into private 3D GLB, binary STL, and Apple AR USDZ files."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://guanjianlujing20.github.io/pic2figure-3d-extension/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pic2Figure 3D Engineering &amp; 3D Printing Guides" />
+    <meta
+      property="og:description"
+      content="Offline 9-format Three.js 3D viewer &amp; binary STL converter plus private AI Image-to-3D workflows (GLB, STL, OBJ, USDZ)."
+    />
+    <meta property="og:url" content="https://guanjianlujing20.github.io/pic2figure-3d-extension/" />
+    <meta property="og:image" content="https://pic2figure.com/og-card.jpg?v=1" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Pic2Figure 3D Viewer & Converter (Manifest V3 Chrome Extension)",
+        "codeRepository": "https://github.com/guanjianlujing20/pic2figure-3d-extension",
+        "programmingLanguage": "TypeScript",
+        "runtimePlatform": "Chrome / Edge Manifest V3 + Three.js WebGL",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Organization",
+          "name": "Pic2Figure",
+          "url": "https://pic2figure.com/",
+          "sameAs": [
+            "https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj",
+            "https://www.youtube.com/@pic2figure",
+            "https://github.com/guanjianlujing20/pic2figure-3d-extension"
+          ]
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d11;
+        --card: #131720;
+        --border: #262e3d;
+        --text: #f4f1ea;
+        --muted: #9aa3b2;
+        --accent: #b6ff53;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 48px 22px 84px; }
+      header { border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 36px; }
+      h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px; }
+      h2 { font-size: 23px; letter-spacing: -0.02em; margin: 36px 0 14px; }
+      h3 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+      p, li { color: var(--muted); font-size: 15.5px; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        text-decoration: none !important;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0d11; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+      .card p { margin: 0 0 12px; font-size: 14px; }
+      table { width: 100%; border-collapse: collapse; margin: 18px 0; background: var(--card); border-radius: 12px; overflow: hidden; }
+      th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+      th { color: var(--text); background: #181d29; }
+      td { color: var(--muted); }
+      code { background: #1a202e; color: #e2e8f0; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; }
+      footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Pic2Figure 3D Engineering, Offline Mesh Conversion &amp; 3D Printing Hub</h1>
+        <p>
+          Open-source Manifest V3 browser tooling for <strong>100% offline 9-format 3D mesh inspection &amp; conversion</strong>, paired with practical engineering guides on converting 2D photos, character turnaround sheets, and e-commerce product shots into private <code>.glb</code>, binary <code>.stl</code>, <code>.obj</code>, and Apple AR <code>.usdz</code> files.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://pic2figure.com/?utm_source=github_pages&utm_medium=docs_hub&utm_campaign=open_source_3d">
+            Try Private AI Image-to-3D (2 Free Figures) →
+          </a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj">
+            Install Offline Chrome Extension
+          </a>
+          <a class="btn" href="https://pic2figure.com/viewer?utm_source=github_pages&utm_medium=docs_hub">
+            Free Web 3D Viewer (Zero Upload)
+          </a>
+          <a class="btn" href="https://www.youtube.com/watch?v=GXSYpgxt_tk">
+            Watch 35s Walkthrough ▶
+          </a>
+        </div>
+      </header>
+
+      <section>
+        <h2>1. Technical &amp; 3D Printing Tutorials</h2>
+        <div class="grid">
+          <article class="card">
+            <h3><a href="./offline-threejs-3d-viewer-stl-converter.html">Architecture: Zero-Upload 9-Format Three.js 3D Viewer &amp; Converter</a></h3>
+            <p>How we blocked untrusted external URI exfiltration inside <code>.gltf</code>/<code>.obj</code>/<code>.fbx</code> files and shipped local binary STL &amp; Apple USDZ export inside a Manifest V3 extension.</p>
+            <a href="./offline-threejs-3d-viewer-stl-converter.html">Read engineering write-up →</a>
+          </article>
+          <article class="card">
+            <h3><a href="./dnd-character-turnaround-to-3d-miniature-stl.html">2D D&amp;D Character Art &amp; Turnarounds to 28mm–75mm Miniature STLs</a></h3>
+            <p>How tabletop GMs and resin printer owners convert commissioned portraits and 2–4 view character sheets into ~500K-triangle binary STLs for under $1/miniature.</p>
+            <a href="./dnd-character-turnaround-to-3d-miniature-stl.html">Read tabletop STL guide →</a>
+          </article>
+          <article class="card">
+            <h3><a href="./product-photo-to-shopify-glb-apple-ar-usdz.html">Product Photos to Shopify 3D GLB &amp; iPhone AR Quick Look USDZ</a></h3>
+            <p>Shooting diffused 1–4 angle product references, avoiding baked specular glare, and packaging <code>&lt;model-viewer&gt;</code> GLB + USDZ assets without a Mac.</p>
+            <a href="./product-photo-to-shopify-glb-apple-ar-usdz.html">Read e-commerce 3D guide →</a>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Supported 3D Formats (Offline Chrome Extension &amp; Free Web Tools)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Direction</th>
+              <th>Formats</th>
+              <th>Where to Run</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>9 Import Formats</strong></td>
+              <td><code>GLB</code>, <code>GLTF</code> (+ <code>.bin</code>), <code>STL</code>, <code>OBJ</code> (+ <code>.mtl</code>), <code>FBX</code>, <code>3MF</code>, <code>PLY</code>, <code>DAE</code>, <code>USDZ</code></td>
+              <td><a href="https://pic2figure.com/viewer">pic2figure.com/viewer</a> &amp; Chrome Extension</td>
+            </tr>
+            <tr>
+              <td><strong>6 Local Export Formats</strong></td>
+              <td>Binary <code>STL</code> (slicer-ready), <code>GLB</code>, <code>GLTF</code>, <code>OBJ</code>, Binary <code>PLY</code>, Apple <code>USDZ</code></td>
+              <td><a href="https://pic2figure.com/convert">pic2figure.com/convert</a> (100% browser-local)</td>
+            </tr>
+            <tr>
+              <td><strong>1–4 Photo AI Reconstruction</strong></td>
+              <td><code>PNG</code> / <code>JPG</code> / <code>WEBP</code> → Textured 360° <code>GLB</code> + 1-click <code>STL</code> / <code>OBJ</code> / <code>USDZ</code></td>
+              <td><a href="https://pic2figure.com/">pic2figure.com</a> (100% private workspace, 2 free figures)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>3. Direct Workflows &amp; Benchmarks on Pic2Figure</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>3D Printing &amp; Tabletop Makers</h3>
+            <ul>
+              <li><a href="https://pic2figure.com/image-to-stl">Image to STL (PNG/JPG to Binary STL)</a></li>
+              <li><a href="https://pic2figure.com/dnd-character-to-stl">D&amp;D Character Portrait to Miniature STL</a></li>
+              <li><a href="https://pic2figure.com/miniature-stl-generator">28mm &amp; 32mm Tabletop Miniature STL Generator</a></li>
+              <li><a href="https://pic2figure.com/cosplay-prop-to-stl">Cosplay Prop, Mask &amp; Armor Crest to STL</a></li>
+              <li><a href="https://pic2figure.com/photo-to-3d-print">Photo to 3D Printed Figurine</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Anime, VTuber, Garage Kits &amp; Pets</h3>
+            <ul>
+              <li><a href="https://pic2figure.com/anime-to-3d-figure">Anime &amp; OC Art to 3D Figure</a></li>
+              <li><a href="https://pic2figure.com/vtuber-to-3d-model">VTuber Reference Sheet to 3D GLB &amp; Merch STL</a></li>
+              <li><a href="https://pic2figure.com/garage-kit-stl-from-illustration">Resin Garage Kit STL from 2D Illustration</a></li>
+              <li><a href="https://pic2figure.com/character-sheet-to-3d-model">2–4 View Character Turnaround Sheet to 3D</a></li>
+              <li><a href="https://pic2figure.com/pet-photo-to-3d-model">Pet Photo (Dog / Cat) to Custom 3D Figurine</a></li>
+              <li><a href="https://pic2figure.com/blog/image-to-3d-stl-printing-guide-ja">日本語ガイド：画像・イラストから3Dプリント用STL生成</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>E-Commerce, AR &amp; Live 12-Model Benchmark</h3>
+            <ul>
+              <li><a href="https://pic2figure.com/product-photo-to-3d-model">Product Photo to 3D GLB &amp; Apple AR USDZ</a></li>
+              <li><a href="https://pic2figure.com/logo-to-3d-model">2D Logo &amp; Badge to 3D Emblem</a></li>
+              <li><a href="https://pic2figure.com/action-figure-maker">Custom Action Figure Maker</a></li>
+              <li><a href="https://pic2figure.com/blog/image-to-3d-model-benchmark">12-Model Same-Image 3D Benchmark Arena</a></li>
+              <li><a href="https://pic2figure.com/convert/glb-to-stl">Free Local GLB to STL Converter</a></li>
+              <li><a href="https://pic2figure.com/convert/glb-to-usdz">Free Local GLB to USDZ (Apple AR) Converter</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        MIT Open-Source Extension: <a href="https://github.com/guanjianlujing20/pic2figure-3d-extension">github.com/guanjianlujing20/pic2figure-3d-extension</a> ·
+        Built by <a href="https://pic2figure.com/">Pic2Figure</a> (<a href="mailto:support@pic2figure.com">support@pic2figure.com</a>) ·
+        <a href="https://www.youtube.com/@pic2figure">YouTube @pic2figure</a>
+      </footer>
+    </div>
+  </body>
+</html>

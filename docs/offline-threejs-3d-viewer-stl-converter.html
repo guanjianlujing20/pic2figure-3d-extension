@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building an Offline 9-Format Three.js 3D Viewer &amp; Binary STL Converter in Chrome Manifest V3</title>
+    <meta
+      name="description"
+      content="Engineering deep dive: parsing GLB, GLTF, STL, OBJ, FBX, 3MF, PLY, DAE, and USDZ 100% offline in Three.js while blocking external URI leaks in untrusted 3D assets."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://guanjianlujing20.github.io/pic2figure-3d-extension/offline-threejs-3d-viewer-stl-converter.html" />
+    <style>
+      body { margin: 0; background: #0b0d11; color: #f4f1ea; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; }
+      main { max-width: 820px; margin: 0 auto; padding: 48px 22px 84px; }
+      h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; }
+      h2 { font-size: 22px; margin-top: 34px; }
+      p, li { color: #a5aebe; font-size: 15.5px; }
+      a { color: #b6ff53; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      pre { background: #131722; border: 1px solid #262e3d; border-radius: 12px; padding: 16px; overflow-x: auto; color: #dbe2f0; font-size: 13.5px; }
+      code { background: #181e2c; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; }
+      .cta { margin: 32px 0; padding: 22px; border-radius: 14px; border: 1px solid #354c22; background: #141c13; }
+      .btn { display: inline-block; margin-top: 10px; margin-right: 10px; padding: 10px 16px; border-radius: 9px; background: #b6ff53; color: #0b0d11; font-weight: 700; text-decoration: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Back to Pic2Figure 3D Engineering Hub</a></p>
+      <h1>Building an Offline 9-Format Three.js 3D Viewer &amp; Binary STL Converter in Chrome Manifest V3</h1>
+      <p>
+        Most online 3D file converters force users to upload proprietary CAD assemblies, unreleased product SKUs, or commissioned character meshes to a remote cloud bucket just to convert a <code>.glb</code> or <code>.fbx</code> into a 3D-printable binary <code>.stl</code> or Apple AR <code>.usdz</code>. When we built both <a href="https://pic2figure.com/viewer">pic2figure.com/viewer</a> and the open-source <a href="https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj">Pic2Figure 3D Viewer &amp; Converter Chrome Extension</a>, we wanted zero server uploads and strict offline privacy.
+      </p>
+
+      <h2>1. Blocking Untrusted External URI Exfiltration in <code>LoadingManager</code></h2>
+      <p>
+        Text-based and multi-file 3D formats (<code>.gltf</code>, <code>.obj</code> + <code>.mtl</code>, <code>.dae</code>, and ASCII <code>.fbx</code>) can embed arbitrary remote <code>https://</code> texture URLs that act as tracking pixels the moment a user opens an untrusted model downloaded from a forum. We intercept every sub-resource inside Three.js's <code>LoadingManager.setURLModifier</code>:
+      </p>
+      <pre><code>manager.setURLModifier((rawUrl) =&gt; {
+  if (/^(blob:|data:)/i.test(rawUrl)) return rawUrl
+  const basename = rawUrl.split('/').pop()?.toLowerCase() ?? ''
+  const localCompanion = companionMap.get(basename)
+  if (localCompanion) return localCompanion
+  // Never allow untrusted 3D files to ping remote tracking hosts
+  return 'data:application/octet-stream;base64,'
+})</code></pre>
+      <p>
+        If a user drops a folder containing <code>character.gltf</code>, <code>character.bin</code>, and <code>albedo.png</code> together, local companion <code>blob:</code> URLs resolve seamlessly; any external network URL is neutralized before <code>fetch</code> ever fires.
+      </p>
+
+      <h2>2. Normalizing 9 Input Formats for Watertight Binary STL &amp; Apple USDZ Export</h2>
+      <p>
+        Exporting directly from heterogeneous Three.js loaders causes two common bugs in 3D printing slicers and iOS AR Quick Look:
+      </p>
+      <ul>
+        <li><strong>Non-indexed vs. indexed BufferGeometry &amp; world transforms:</strong> <code>STLExporter</code> traverses child meshes cleanly, whereas <code>USDZExporter</code> expects standard <code>MeshStandardMaterial</code> PBR nodes (converting legacy <code>MeshPhongMaterial</code> from FBX/OBJ/3MF loaders prevents blank white surfaces on iPhone AR).</li>
+        <li><strong>Bounding-box diagnostics before slicing:</strong> AI-generated GLB models typically use meter units (<code>1.8</code> units tall), which import into Bambu Studio or Chitubox at <code>1.8 mm</code> unless scaled. Displaying live <code>Triangles</code>, <code>Vertices</code>, and <code>W × H × D</code> dimensions right inside the inspector lets makers catch unit mismatches immediately.</li>
+      </ul>
+
+      <div class="cta">
+        <strong>Try the tools or generate a new 3D model from a 2D image</strong>
+        <p style="margin:8px 0 6px">
+          Convert 9 3D formats free in your browser — or upload 1 to 4 reference photos on Pic2Figure to generate a private 360° 3D model (starts with 2 free figures, no card required).
+        </p>
+        <a class="btn" href="https://pic2figure.com/image-to-stl?utm_source=github_pages&utm_medium=article_threejs">Generate 3D STL from Image (2 Free) →</a>
+        <a href="https://pic2figure.com/convert/glb-to-stl">Free Local GLB → STL Converter</a>
+      </div>
+    </main>
+  </body>
+</html>
