@@ -4,7 +4,10 @@ A free, open-source, **100% offline local 3D model viewer and 9-format mesh conv
 
 ![Pic2Figure 3D Viewer & Converter Preview](./store-assets/screenshot-1280x800.png)
 
+![Wireframe & 3D Bounding-Box Mesh Inspector](./store-assets/screenshot-2-wireframe-bounds-1280x800.png)
+
 - **Install from Chrome Web Store:** [Pic2Figure 3D Viewer & Converter on Chrome Web Store](https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj)
+- **35-Second Video Demo (YouTube):** [Watch Product Walkthrough](https://www.youtube.com/watch?v=GXSYpgxt_tk) · [YouTube Channel (@pic2figure)](https://www.youtube.com/@pic2figure)
 - **Online Web Version (no install needed):** [pic2figure.com/viewer](https://pic2figure.com/viewer) · [pic2figure.com/convert](https://pic2figure.com/convert)
 - **Private AI Image-to-3D Generator (1–4 Photos → GLB, STL, OBJ, USDZ):** [pic2figure.com](https://pic2figure.com/) · [Image to STL](https://pic2figure.com/image-to-stl) · [D&D Miniature STL](https://pic2figure.com/dnd-character-to-stl) · [Turnaround Sheet to 3D](https://pic2figure.com/character-sheet-to-3d-model)
 - **12-Model Image-to-3D Benchmark:** [pic2figure.com/blog/image-to-3d-model-benchmark](https://pic2figure.com/blog/image-to-3d-model-benchmark)
