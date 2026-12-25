@@ -16,6 +16,34 @@ import {
   triggerBlobDownload,
 } from './lib/mesh-engine'
 
+const MODEL_HANDOFF_KEY = 'pending_model_handoff'
+const MAX_HANDOFF_AGE_MS = 5 * 60 * 1000
+const MAX_HANDOFF_BYTES = 150 * 1024 * 1024
+
+type ExtensionChromeStorage = {
+  storage?: {
+    session?: {
+      get: (key: string) => Promise<Record<string, unknown>>
+      remove: (key: string) => Promise<void>
+    }
+  }
+}
+
+function isAllowedHandoffUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl)
+    if (parsed.protocol !== 'https:') return false
+    if (parsed.username || parsed.password || (parsed.port && parsed.port !== '443')) return false
+    if (parsed.hostname === 'pic2figure.com' || parsed.hostname === 'www.pic2figure.com') return true
+    if (parsed.hostname.endsWith('.supabase.co') && parsed.pathname.startsWith('/storage/v1/object/')) {
+      return true
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
@@ -53,6 +81,75 @@ export default function App() {
       loadSeqRef.current += 1
       loadedRef.current?.dispose()
       loadedRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const handoffId = params.get('handoff')
+    if (!handoffId) return
+    const extChrome = (globalThis as { chrome?: ExtensionChromeStorage }).chrome
+    const sessionStore = extChrome?.storage?.session
+    if (!sessionStore) return
+
+    let cancelled = false
+    window.history.replaceState({}, '', window.location.pathname)
+
+    const loadFromPic2Figure = async () => {
+      const seq = ++loadSeqRef.current
+      setLoading(true)
+      setError('')
+      setStatusMessage('Loading 3D model from Pic2Figure…')
+      try {
+        const stored = await sessionStore.get(MODEL_HANDOFF_KEY)
+        const entry = stored?.[MODEL_HANDOFF_KEY] as
+          | { id?: string; url?: string; filename?: string; createdAt?: number }
+          | undefined
+        if (!entry || entry.id !== handoffId) {
+          throw new Error('Model handoff expired. Click "Inspect in Extension" on Pic2Figure again.')
+        }
+        await sessionStore.remove(MODEL_HANDOFF_KEY)
+        if (Date.now() - Number(entry.createdAt || 0) > MAX_HANDOFF_AGE_MS) {
+          throw new Error('Model handoff expired. Click "Inspect in Extension" on Pic2Figure again.')
+        }
+        if (!entry.url || !isAllowedHandoffUrl(entry.url)) {
+          throw new Error('Blocked unsupported model source URL.')
+        }
+        const resp = await fetch(entry.url)
+        if (!resp.ok) throw new Error(`Could not fetch 3D model (${resp.status}).`)
+        const blob = await resp.blob()
+        if (!blob.size || blob.size > MAX_HANDOFF_BYTES) {
+          throw new Error('Model file size is outside the supported local inspector limit.')
+        }
+        if (cancelled || seq !== loadSeqRef.current) return
+        const filename = entry.filename || 'pic2figure-model.glb'
+        const file = new File([blob], filename, { type: blob.type || 'model/gltf-binary' })
+        const next = await loadModelFiles([file])
+        if (cancelled || seq !== loadSeqRef.current) {
+          next.dispose()
+          return
+        }
+        loadedRef.current?.dispose()
+        loadedRef.current = next
+        setLoaded(next)
+        setTargetFormat(defaultTargetFor(next.sourceFormat))
+        setWireframe(false)
+        setStatusMessage('Loaded from Pic2Figure — inspect wireframe, bounds, or convert locally.')
+      } catch (cause) {
+        if (!cancelled && seq === loadSeqRef.current) {
+          setStatusMessage('')
+          setError(cause instanceof Error ? cause.message : 'Could not load 3D model from Pic2Figure.')
+        }
+      } finally {
+        if (!cancelled && seq === loadSeqRef.current) {
+          setLoading(false)
+        }
+      }
+    }
+
+    void loadFromPic2Figure()
+    return () => {
+      cancelled = true
     }
   }, [])
 

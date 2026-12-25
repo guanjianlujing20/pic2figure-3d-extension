@@ -2,10 +2,16 @@
   "manifest_version": 3,
   "name": "Pic2Figure 3D Viewer & Converter",
   "short_name": "Pic2Figure 3D",
-  "version": "1.0.1",
-  "description": "Inspect and convert 3D models offline inside your browser with live mesh stats and zero file uploads.",
-  "homepage_url": "https://pic2figure.com/viewer",
-  "permissions": ["contextMenus"],
+  "version": "1.0.2",
+  "description": "Inspect and convert 3D models offline inside your browser with live mesh stats, zero file uploads, and 1-click Pic2Figure sync.",
+  "homepage_url": "https://pic2figure.com/chrome-extension",
+  "permissions": ["contextMenus", "storage"],
+  "externally_connectable": {
+    "matches": [
+      "https://pic2figure.com/*",
+      "https://www.pic2figure.com/*"
+    ]
+  },
   "action": {
     "default_title": "Open 3D Viewer & Converter (100% Local)",
     "default_icon": {
