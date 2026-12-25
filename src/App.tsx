@@ -458,7 +458,7 @@ export default function App() {
           <section className="inspector-card ecosystem-card">
             <h2 className="card-label">Turn Photos into 3D Models</h2>
             <p className="muted-copy">
-              Need to create a 3D figure from a single photo or multi-view sheet? Generate private GLB and printable STL models with Seed3D 2.0 and Meshy v7.1 on Pic2Figure.
+              Need to create a 3D figure from a single photo or multi-view sheet? Generate private GLB and printable STL models in minutes on Pic2Figure (2 free figures on sign-up).
             </p>
             <a
               href="https://pic2figure.com/image-to-stl?utm_source=chrome_ext&utm_medium=sidebar"
