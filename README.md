@@ -7,9 +7,9 @@ A free, open-source, **100% offline local 3D model viewer and 9-format mesh conv
 ![Wireframe & 3D Bounding-Box Mesh Inspector](./store-assets/screenshot-2-wireframe-bounds-1280x800.png)
 
 - **Install from Chrome Web Store (`v1.0.2` Live):** [Pic2Figure 3D Viewer & Converter on Chrome Web Store](https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj) · [Two-Way Sync Overview](https://pic2figure.com/chrome-extension)
-- **35-Second Video Demo (YouTube):** [Watch Product Walkthrough](https://www.youtube.com/watch?v=GXSYpgxt_tk) · [YouTube Channel (@pic2figure)](https://www.youtube.com/@pic2figure)
+- **Video Demos (YouTube `@pic2figure`):** [18s Chrome Extension Demo](https://www.youtube.com/watch?v=XXvJIWsGlRM) · [Bambu Lab & Resin STL Demo](https://www.youtube.com/watch?v=ZALwy77pBu0) · [D&D Mini STL Short](https://www.youtube.com/shorts/1BgWHJOIBTk) · [日本語STLガイド動画](https://www.youtube.com/shorts/73PtVrtwhNA) · [35s Product Walkthrough](https://www.youtube.com/watch?v=GXSYpgxt_tk)
 - **Online Web Version (no install needed):** [pic2figure.com/viewer](https://pic2figure.com/viewer) · [pic2figure.com/convert](https://pic2figure.com/convert)
-- **Private AI Image-to-3D Generator (1–4 Photos → GLB, STL, OBJ, USDZ):** [pic2figure.com](https://pic2figure.com/) · [Image to STL](https://pic2figure.com/image-to-stl) · [D&D Miniature STL](https://pic2figure.com/dnd-character-to-stl) · [VTuber to 3D](https://pic2figure.com/vtuber-to-3d-model) · [Turnaround Sheet to 3D](https://pic2figure.com/character-sheet-to-3d-model)
+- **Private AI Image-to-3D Generator (1–4 Photos → GLB, STL, OBJ, USDZ):** [pic2figure.com](https://pic2figure.com/) · [Image to STL](https://pic2figure.com/image-to-stl) · [日本語 Image to STL](https://pic2figure.com/image-to-stl-ja) · [Bambu Lab STL](https://pic2figure.com/bambu-lab-image-to-stl) · [Resin Figure STL](https://pic2figure.com/resin-figure-stl-generator) · [D&D Miniature STL](https://pic2figure.com/dnd-character-to-stl) · [VTuber to 3D](https://pic2figure.com/vtuber-to-3d-model)
 - **12-Model Image-to-3D Benchmark:** [pic2figure.com/blog/image-to-3d-model-benchmark](https://pic2figure.com/blog/image-to-3d-model-benchmark)
 
 ## Features
