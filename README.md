@@ -6,19 +6,22 @@ A free, open-source, **100% offline local 3D model viewer and 9-format mesh conv
 
 ![Wireframe & 3D Bounding-Box Mesh Inspector](./store-assets/screenshot-2-wireframe-bounds-1280x800.png)
 
-- **Install from Chrome Web Store:** [Pic2Figure 3D Viewer & Converter on Chrome Web Store](https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj)
+- **Install from Chrome Web Store (`v1.0.2` Live):** [Pic2Figure 3D Viewer & Converter on Chrome Web Store](https://chromewebstore.google.com/detail/pic2figure-3d-viewer-conv/npkmeegammpaihjiedhiimohemcngnjj) · [Two-Way Sync Overview](https://pic2figure.com/chrome-extension)
 - **35-Second Video Demo (YouTube):** [Watch Product Walkthrough](https://www.youtube.com/watch?v=GXSYpgxt_tk) · [YouTube Channel (@pic2figure)](https://www.youtube.com/@pic2figure)
 - **Online Web Version (no install needed):** [pic2figure.com/viewer](https://pic2figure.com/viewer) · [pic2figure.com/convert](https://pic2figure.com/convert)
-- **Private AI Image-to-3D Generator (1–4 Photos → GLB, STL, OBJ, USDZ):** [pic2figure.com](https://pic2figure.com/) · [Image to STL](https://pic2figure.com/image-to-stl) · [D&D Miniature STL](https://pic2figure.com/dnd-character-to-stl) · [Turnaround Sheet to 3D](https://pic2figure.com/character-sheet-to-3d-model)
+- **Private AI Image-to-3D Generator (1–4 Photos → GLB, STL, OBJ, USDZ):** [pic2figure.com](https://pic2figure.com/) · [Image to STL](https://pic2figure.com/image-to-stl) · [D&D Miniature STL](https://pic2figure.com/dnd-character-to-stl) · [VTuber to 3D](https://pic2figure.com/vtuber-to-3d-model) · [Turnaround Sheet to 3D](https://pic2figure.com/character-sheet-to-3d-model)
 - **12-Model Image-to-3D Benchmark:** [pic2figure.com/blog/image-to-3d-model-benchmark](https://pic2figure.com/blog/image-to-3d-model-benchmark)
 
 ## Features
 
 - **100% Browser-Local Privacy:** Your 3D files never leave your computer. External URLs referenced inside untrusted `.gltf`/`.obj`/`.fbx`/`.dae` files are blocked automatically.
+- **Two-Way Pic2Figure Sync (`v1.0.2`):**
+  - **Right-click any web image → 3D:** Right-click any character portrait, prop art, or product image on the web and choose *"Turn image into 3D model on Pic2Figure"* to send it straight into your private Pic2Figure workspace.
+  - **1-Click Inspect in Extension:** Open any generated Pic2Figure `.glb` directly in the offline Three.js wireframe, bounding-box, and PNG snapshot studio.
 - **9 Import Formats:** `GLB`, `GLTF` (with companion `.bin` & textures), `STL` (binary & ASCII), `OBJ` (+ `.mtl` & textures), `FBX`, `3MF`, `PLY` (with vertex colors), `DAE` (COLLADA), and Apple `USDZ`.
 - **6 Export Formats:** Binary `STL` (3D printing ready), `GLB`, `GLTF`, `OBJ`, Binary `PLY`, and Apple `USDZ`.
 - **Real-Time 3D Inspector:** 360° orbit camera, wireframe mode, studio `RoomEnvironment` PBR lighting, ground grid, bounding-box overlay, triangle/vertex/mesh/material counts, `W × H × D` dimensions, exposure slider, and one-click PNG snapshots.
-- **Minimal Permissions:** Only requests `contextMenus` (no host permissions, no browsing history access, no tracking).
+- **Minimal Permissions:** Only requests `contextMenus` and temporary `storage` (`chrome.storage.session`) with `externally_connectable` strictly scoped to `https://pic2figure.com/*` (zero host permissions, zero tracking).
 
 ## Local Development & Unpacked Install
 
